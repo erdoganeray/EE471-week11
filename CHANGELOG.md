@@ -1,3 +1,15 @@
+# [2.1.0](https://github.com/erdoganeray/EE471-week11/compare/v2.0.0...v2.1.0) (2026-12-07)
+
+
+### Bug Fixes
+
+* make manage.py executable ([c1e9fda](https://github.com/erdoganeray/EE471-week11/commit/c1e9fdaf40c7b6558ae029ffc8ef8b0e7ae4f1bd))
+
+
+### Features
+
+* add Django backend and localhost CD pipeline ([a973efc](https://github.com/erdoganeray/EE471-week11/commit/a973efce8043a52332dd3807050c5ca7d386b944))
+
 # [2.0.0](https://github.com/erdoganeray/EE471-week11/compare/v1.1.0...v2.0.0) (2026-12-07)
 
 
