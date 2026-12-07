@@ -1,3 +1,10 @@
+## [2.1.2](https://github.com/erdoganeray/EE471-week11/compare/v2.1.1...v2.1.2) (2026-12-07)
+
+
+### Bug Fixes
+
+* retry tag push when GitHub rejects it ([e50c210](https://github.com/erdoganeray/EE471-week11/commit/e50c210a63f91dc06c7dc9125efb904e38ccfda8))
+
 ## [2.1.1](https://github.com/erdoganeray/EE471-week11/compare/v2.1.0...v2.1.1) (2026-12-07)
 
 
