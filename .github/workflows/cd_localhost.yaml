@@ -13,6 +13,8 @@ jobs:
     if: ${{ github.event.workflow_run.conclusion == 'success' }}
     # Runs on our own computer (the self-hosted runner)
     runs-on: self-hosted
+    # Stop the job if something hangs
+    timeout-minutes: 10
     defaults:
       run:
         # Windows blocks .ps1 scripts by default; allow them for this run only
@@ -50,28 +52,26 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit 1 }
 
       # 5) Start the new version in the background on localhost:8000
+      #    Started through Windows (WMI) so it keeps running after the job ends
       - name: Start new app version
-        env:
-          # Keeps the app running after this job ends
-          RUNNER_TRACKING_ID: ""
         run: |
-          Start-Process -FilePath ".\.venv\Scripts\python.exe" `
-            -ArgumentList "djangotutorial\manage.py runserver 127.0.0.1:8000 --noreload" `
-            -WindowStyle Hidden `
-            -RedirectStandardOutput "server.log" `
-            -RedirectStandardError "server-error.log"
+          $dir = (Get-Location).Path
+          $cmd = "cmd.exe /c `"`"$dir\.venv\Scripts\python.exe`" djangotutorial\manage.py runserver 127.0.0.1:8000 --noreload > server.log 2>&1`""
+          $r = Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{ CommandLine = $cmd; CurrentDirectory = $dir }
+          if ($r.ReturnValue -ne 0) { Write-Host "Could not start the app"; exit 1 }
           Write-Host "Deployed version $(Get-Content VERSION) to http://127.0.0.1:8000/polls/"
 
       # 6) Check that the app answers
       - name: Check the app is running
         run: |
-          for ($i = 1; $i -le 10; $i++) {
-            try {
-              $r = Invoke-WebRequest -Uri "http://127.0.0.1:8000/polls/" -UseBasicParsing -TimeoutSec 5
-              Write-Host "App is up (HTTP $($r.StatusCode)), version $(Get-Content VERSION)"
+          for ($i = 1; $i -le 15; $i++) {
+            $code = curl.exe -s -o NUL -w "%{http_code}" --max-time 5 http://127.0.0.1:8000/polls/
+            if ($code -eq "200") {
+              Write-Host "App is up (HTTP 200), version $(Get-Content VERSION)"
               exit 0
-            } catch { Start-Sleep -Seconds 2 }
+            }
+            Start-Sleep -Seconds 2
           }
           Write-Host "App did not start:"
-          Get-Content server-error.log -ErrorAction SilentlyContinue
+          Get-Content server.log -ErrorAction SilentlyContinue
           exit 1
