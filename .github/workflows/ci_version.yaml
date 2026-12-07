@@ -1,0 +1,41 @@
+name: CI Semantic Versioning
+
+# Runs when something is pushed to main.
+# Merging a pull request is also a push to main, so merges are covered too.
+on:
+  push:
+    branches: [main]
+
+# Allow the workflow to push tags and commits
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      # Get the code (full history, so old version tags are visible)
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Node.js runs semantic-release
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Python runs publish/bump_version.py
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install semantic-release and plugins
+        run: npm install -g semantic-release @semantic-release/changelog @semantic-release/exec @semantic-release/git
+
+      - name: Run semantic-release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
+        run: semantic-release
