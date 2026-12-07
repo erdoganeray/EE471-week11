@@ -1,3 +1,10 @@
+## [2.1.3](https://github.com/erdoganeray/EE471-week11/compare/v2.1.2...v2.1.3) (2026-12-07)
+
+
+### Bug Fixes
+
+* keep deployed app running after CD job ends ([d269b82](https://github.com/erdoganeray/EE471-week11/commit/d269b82a47c7f2550e20835e60c408112b66142b))
+
 ## [2.1.2](https://github.com/erdoganeray/EE471-week11/compare/v2.1.1...v2.1.2) (2026-12-07)
 
 
