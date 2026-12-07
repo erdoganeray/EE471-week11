@@ -1,3 +1,10 @@
+## [2.1.1](https://github.com/erdoganeray/EE471-week11/compare/v2.1.0...v2.1.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* allow PowerShell scripts in CD Localhost workflow ([2979434](https://github.com/erdoganeray/EE471-week11/commit/297943442a58f6d9efd977d5a46fb7b5c4fca28b))
+
 # [2.1.0](https://github.com/erdoganeray/EE471-week11/compare/v2.0.0...v2.1.0) (2026-12-07)
 
 
