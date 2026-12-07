@@ -1,3 +1,13 @@
+# [2.0.0](https://github.com/erdoganeray/EE471-week11/compare/v1.1.0...v2.0.0) (2026-12-07)
+
+
+* Merge pull request [#4](https://github.com/erdoganeray/EE471-week11/issues/4) from erdoganeray/break/readme-file-changed ([5bd8ba7](https://github.com/erdoganeray/EE471-week11/commit/5bd8ba767a36da2c01a71cb4e52dc919b1352e07))
+
+
+### BREAKING CHANGES
+
+* Readme file changed major.
+
 # [1.1.0](https://github.com/erdoganeray/EE471-week11/compare/v1.0.1...v1.1.0) (2026-12-07)
 
 
