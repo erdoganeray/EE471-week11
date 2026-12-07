@@ -1,3 +1,10 @@
+# [1.1.0](https://github.com/erdoganeray/EE471-week11/compare/v1.0.1...v1.1.0) (2026-12-07)
+
+
+### Features
+
+* Readme file changed featue. ([993dc42](https://github.com/erdoganeray/EE471-week11/commit/993dc421e62b6581cd43a38ae23f3bfc01646232))
+
 ## [1.0.1](https://github.com/erdoganeray/EE471-week11/compare/v1.0.0...v1.0.1) (2026-12-07)
 
 
