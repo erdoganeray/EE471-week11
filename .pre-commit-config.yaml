@@ -1,0 +1,11 @@
+# pre-commit runs these checks automatically before every "git commit".
+# Install once with:  pip install pre-commit   then   pre-commit install
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      # Linting: finds code problems (unused imports, undefined names, ...)
+      - id: ruff-check
+        args: [--fix]
+      # Formatting: makes the code style consistent
+      - id: ruff-format
