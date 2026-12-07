@@ -1,0 +1,10 @@
+# Ruff settings (used by ruff, pre-commit and the CI Linting workflow)
+
+# Django creates migration files automatically, so we don't lint them.
+extend-exclude = ["**/migrations/*"]
+# Apply the exclude even when pre-commit passes the file names directly.
+force-exclude = true
+
+[lint]
+# RUF012 flags Django's normal style (e.g. list_display = [...] in admin.py).
+ignore = ["RUF012"]
