@@ -38,4 +38,14 @@ jobs:
       - name: Run semantic-release
         env:
           GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
-        run: semantic-release
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+        # GitHub sometimes rejects the new tag right after the release commit
+        # ("missing necessary objects"). If that happens, wait, push the tag
+        # again and create the GitHub release by hand.
+        run: |
+          if ! semantic-release; then
+            echo "Tag push failed, retrying in 10 seconds..."
+            sleep 10
+            git push --tags
+            gh release create "v$(cat VERSION | tr -d '[:space:]')" --title "v$(cat VERSION | tr -d '[:space:]')" --notes "See CHANGELOG.md"
+          fi
