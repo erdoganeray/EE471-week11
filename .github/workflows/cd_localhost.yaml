@@ -15,7 +15,8 @@ jobs:
     runs-on: self-hosted
     defaults:
       run:
-        shell: powershell
+        # Windows blocks .ps1 scripts by default; allow them for this run only
+        shell: powershell -NoProfile -ExecutionPolicy Bypass -File {0}
 
     steps:
       # 1) Stop the old version of the app (whatever is listening on port 8000)
@@ -38,11 +39,15 @@ jobs:
       - name: Install dependencies
         run: |
           python -m venv .venv
+          if ($LASTEXITCODE -ne 0) { exit 1 }
           .\.venv\Scripts\python -m pip install -r requirements.txt
+          if ($LASTEXITCODE -ne 0) { exit 1 }
 
       # 4) Prepare the database
       - name: Apply database migrations
-        run: .\.venv\Scripts\python djangotutorial\manage.py migrate --noinput
+        run: |
+          .\.venv\Scripts\python djangotutorial\manage.py migrate --noinput
+          if ($LASTEXITCODE -ne 0) { exit 1 }
 
       # 5) Start the new version in the background on localhost:8000
       - name: Start new app version
