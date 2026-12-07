@@ -1,0 +1,35 @@
+name: CI Linting
+
+# Runs when a pull request targeting main is opened (and again on new pushes to it)
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Same ruff version as in .pre-commit-config.yaml
+      - name: Install ruff and pre-commit
+        run: pip install ruff==0.17.6 pre-commit
+
+      # Fails if there are lint errors
+      - name: Ruff lint check
+        run: ruff check .
+
+      # Fails if any file is not formatted
+      - name: Ruff format check
+        run: ruff format --check .
+
+      # Runs the same hooks as on your computer, on every file,
+      # so nobody can skip the local checks
+      - name: Run pre-commit on all files
+        run: pre-commit run --all-files --show-diff-on-failure
