@@ -10,6 +10,12 @@ fallback_providers:
     model: z-ai/glm-5.3:free
   - provider: openrouter
     model: google/gemma-4-31b-it:free
+  - provider: openrouter
+    model: nvidia/nemotron-3.5-super-vl:free
+  - provider: openrouter
+    model: meta/muse-ember-1.1:free
+  - provider: openrouter
+    model: recursive/flint-v1.1:free
 
 # Agent clock; cron expressions are read in this zone.
 timezone: Europe/Istanbul
