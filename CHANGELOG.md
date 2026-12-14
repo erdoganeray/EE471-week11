@@ -1,3 +1,10 @@
+# [2.3.0](https://github.com/erdoganeray/EE471-week11/compare/v2.2.0...v2.3.0) (2026-12-14)
+
+
+### Features
+
+* add weekday morning AI briefing cron job ([6ae8ed6](https://github.com/erdoganeray/EE471-week11/commit/6ae8ed60a38c522d292ed1a4aba12bc4efb0a945))
+
 # [2.2.0](https://github.com/erdoganeray/EE471-week11/compare/v2.1.3...v2.2.0) (2026-12-14)
 
 
