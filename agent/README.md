@@ -4,8 +4,11 @@ A personal AI agent ([Hermes Agent](https://hermes-agent.nousresearch.com/docs))
 sandbox, uses an OpenRouter model and talks to me over Telegram.
 
 ## Safety setup
-- **Sandbox:** the agent runs only inside the `hermes` container. It sees just `agent/hermes-data`
-  (`/opt/data`) and this repository (`/workspace`).
+- **Sandbox:** the agent runs only inside the `hermes` container. The only host path it sees is `agent/hermes-data`
+  (`/opt/data`). It works on its own git clone in `/opt/data/workspace/EE471-week11`, following [AGENTS.md](../AGENTS.md).
+- **GitHub:** a fine-grained token (`EE471_GITHUB_PAT`) is scoped to this repository only, with Contents and Pull requests set to read/write.
+  `main` is protected by a ruleset: a PR is required, the `lint` check must pass, and force-push and deletion are blocked.
+  The only bypass is the release deploy key, so the agent can open PRs but cannot push to or merge into `main`.
 - **Secrets:** keys live only in `agent/hermes-data/.env`, which is git-ignored. `.env.example` lists the names.
 - **Allow-list:** `TELEGRAM_ALLOWED_USERS` holds my numeric Telegram ID. Messages from anyone else
   are ignored (`unauthorized_dm_behavior: ignore`).
