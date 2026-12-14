@@ -1,3 +1,10 @@
+# [2.2.0](https://github.com/erdoganeray/EE471-week11/compare/v2.1.3...v2.2.0) (2026-12-14)
+
+
+### Features
+
+* add Hermes Agent setup with Telegram gateway ([43d8071](https://github.com/erdoganeray/EE471-week11/commit/43d807182571d6f9037784be2378a3fbf078bbb3))
+
 ## [2.1.3](https://github.com/erdoganeray/EE471-week11/compare/v2.1.2...v2.1.3) (2026-12-07)
 
 
