@@ -4,3 +4,8 @@ __pycache__/
 *.pyc
 db.sqlite3
 *.log
+
+# Agent (Hermes) runtime data and secrets
+.env
+agent/hermes-data/*
+!agent/hermes-data/config.yaml

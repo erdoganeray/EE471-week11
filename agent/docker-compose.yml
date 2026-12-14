@@ -1,0 +1,18 @@
+# Hermes Agent (Nous Research) running inside a Docker sandbox.
+# Only two host paths are visible to the agent:
+#   ./hermes-data -> /opt/data   (config.yaml, .env with secrets, sessions, cron)
+#   ..            -> /workspace  (this playground repository, nothing else)
+services:
+  hermes:
+    image: nousresearch/hermes-agent:latest
+    container_name: hermes
+    restart: unless-stopped
+    command: ["gateway", "run"]
+    environment:
+      TZ: Europe/Istanbul
+    volumes:
+      - ./hermes-data:/opt/data
+      - ..:/workspace
+    working_dir: /workspace
+    ports:
+      - "127.0.0.1:8642:8642"   # bound to localhost only
