@@ -1,7 +1,8 @@
 # Hermes Agent (Nous Research) running inside a Docker sandbox.
-# Only two host paths are visible to the agent:
-#   ./hermes-data -> /opt/data   (config.yaml, .env with secrets, sessions, cron)
-#   ..            -> /workspace  (this playground repository, nothing else)
+# The only host path visible to the agent is ./hermes-data -> /opt/data
+# (config.yaml, .env with secrets, sessions, cron, and the agent's own git
+# clone of this repository in /opt/data/workspace/EE471-week11).
+# GitHub access is limited by a fine-grained token scoped to this repository only.
 services:
   hermes:
     image: nousresearch/hermes-agent:latest
@@ -10,9 +11,10 @@ services:
     command: ["gateway", "run"]
     environment:
       TZ: Europe/Istanbul
+      # /opt/data/bin holds the gh CLI (+ a wrapper that reads EE471_GITHUB_PAT)
+      PATH: /opt/data/bin:/opt/hermes/bin:/opt/hermes/.venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
     volumes:
       - ./hermes-data:/opt/data
-      - ..:/workspace
-    working_dir: /workspace
+    working_dir: /opt/data/workspace
     ports:
       - "127.0.0.1:8642:8642"   # bound to localhost only

@@ -27,6 +27,12 @@ web:
 # Unknown Telegram users are ignored; only TELEGRAM_ALLOWED_USERS (in .env) can talk to the bot.
 unauthorized_dm_behavior: ignore
 
+# Hermes strips GH_TOKEN/GITHUB_TOKEN from shell commands; forward only the
+# repo-scoped fine-grained token (from .env) under its own name.
+terminal:
+  env_passthrough:
+    - EE471_GITHUB_PAT
+
 # Dangerous shell commands always need my explicit approval.
 approvals:
   mode: manual
