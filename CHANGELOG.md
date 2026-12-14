@@ -1,3 +1,10 @@
+# [2.4.0](https://github.com/erdoganeray/EE471-week11/compare/v2.3.0...v2.4.0) (2026-12-14)
+
+
+### Features
+
+* add daily tech digest cron job ([90e693e](https://github.com/erdoganeray/EE471-week11/commit/90e693ee017343f7f1fd702f5d062ea2453774af))
+
 # [2.3.0](https://github.com/erdoganeray/EE471-week11/compare/v2.2.0...v2.3.0) (2026-12-14)
 
 
