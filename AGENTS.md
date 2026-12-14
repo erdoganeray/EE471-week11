@@ -26,7 +26,7 @@ python3 -m venv .venv
 ## Before every commit (both must pass)
 ```bash
 .venv/bin/pre-commit run --all-files              # ruff check --fix + ruff format
-.venv/bin/python djangotutorial/manage.py test    # Django unit tests
+(cd djangotutorial && ../.venv/bin/python manage.py test)   # Django unit tests (must say "Ran N tests", N > 0)
 ```
 If pre-commit changes files, review the changes, `git add` them and run it again.
 
