@@ -11,6 +11,13 @@ fallback_providers:
   - provider: openrouter
     model: google/gemma-4-31b-it:free
 
+# Agent clock; cron expressions are read in this zone.
+timezone: Europe/Istanbul
+
+# Web search for briefings (FIRECRAWL_API_KEY in .env; works keyless with lower limits).
+web:
+  backend: firecrawl
+
 # Unknown Telegram users are ignored; only TELEGRAM_ALLOWED_USERS (in .env) can talk to the bot.
 unauthorized_dm_behavior: ignore
 
