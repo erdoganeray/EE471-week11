@@ -1,3 +1,10 @@
+## [2.4.1](https://github.com/erdoganeray/EE471-week11/compare/v2.4.0...v2.4.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* **ci:** push release commits with a deploy key ([5939bbb](https://github.com/erdoganeray/EE471-week11/commit/5939bbbd5d34ccf1715684b3931271e6b887f02b))
+
 # [2.4.0](https://github.com/erdoganeray/EE471-week11/compare/v2.3.0...v2.4.0) (2026-12-14)
 
 
