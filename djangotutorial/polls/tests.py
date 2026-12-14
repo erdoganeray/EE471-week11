@@ -7,6 +7,16 @@ from django.utils import timezone
 from .models import Question
 
 
+class PingTests(TestCase):
+    def test_ping_endpoint(self):
+        """
+        GET /api/ping/ returns 200 with {"status": "ok"}.
+        """
+        response = self.client.get(reverse("ping"))
+        self.assertEqual(response.status_code, 200)
+        self.assertJSONEqual(response.content, {"status": "ok"})
+
+
 class QuestionModelTests(TestCase):
     def test_was_published_recently_with_future_question(self):
         """

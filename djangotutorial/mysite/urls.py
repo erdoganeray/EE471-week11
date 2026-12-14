@@ -16,9 +16,16 @@ Including another URLconf
 """
 
 from django.contrib import admin
+from django.http import JsonResponse
 from django.urls import include, path
 
+
+def ping(request):
+    return JsonResponse({"status": "ok"})
+
+
 urlpatterns = [
+    path("api/ping/", ping, name="ping"),
     path("polls/", include("polls.urls")),
     path("admin/", admin.site.urls),
 ]
