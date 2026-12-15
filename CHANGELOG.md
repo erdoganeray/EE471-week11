@@ -1,3 +1,10 @@
+# [2.5.0](https://github.com/erdoganeray/EE471-week11/compare/v2.4.1...v2.5.0) (2026-12-15)
+
+
+### Features
+
+* add GET /api/hello/ endpoint with name parameter ([ec0e2a2](https://github.com/erdoganeray/EE471-week11/commit/ec0e2a2c6693a733c2331ee780c79c1b666c6554))
+
 ## [2.4.1](https://github.com/erdoganeray/EE471-week11/compare/v2.4.0...v2.4.1) (2026-12-14)
 
 
